@@ -1,0 +1,306 @@
+:root {
+  --blue: #0b6cff; /* primary */
+  --white: #ffffff;
+  --muted: #6b7280;
+  --card-shadow: 0 6px 18px rgba(11,108,255,0.08);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body,
+html {
+  height: 100%;
+  margin: 0;
+  background: linear-gradient(#f7fbff, #ffffff);
+  color: #0b1b33;
+}
+
+/* Loading screen */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background: var(--white);
+  z-index: 9999;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--blue);
+  margin-bottom: 8px;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 5px solid #e6f0ff;
+  border-top-color: var(--blue);
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* App container */
+.app {
+  max-width: 940px;
+  margin: 24px auto;
+  padding: 18px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+header h1 {
+  font-size: 20px;
+  color: var(--blue);
+  margin: 0;
+}
+
+.btn {
+  background: var(--blue);
+  color: var(--white);
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 0;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--blue);
+  border: 1px solid rgba(11,108,255,0.12);
+}
+
+/* Pages */
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+/* Auth box */
+.card {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: var(--card-shadow);
+  max-width: 520px;
+  margin: 12px auto;
+}
+
+.field {
+  margin-bottom: 12px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+input[type=text],
+input[type=tel],
+select,
+textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #edf2ff;
+  background: #fbfdff;
+}
+
+.small {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Dashboard */
+.controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.controls select,
+.controls input {
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #e8f0ff;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.stall {
+  background: var(--white);
+  padding: 12px;
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.stall:hover {
+  transform: translateY(-3px);
+}
+
+.stall h3 {
+  margin: 0;
+  color: #062044;
+  font-size: 16px;
+}
+
+.meta {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+/* Add form */
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* Detail modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 6, 23, 0.45);
+  z-index: 10000;
+}
+
+.modal .card {
+  max-width: 640px;
+}
+
+/* Footer nav */
+.nav {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 18px;
+  display: flex;
+  gap: 8px;
+  background: transparent;
+}
+
+.nav .pill {
+  background: var(--white);
+  padding: 8px 14px;
+  border-radius: 999px;
+  box-shadow: var(--card-shadow);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.nav .pill:hover {
+  background: #f0f6ff;
+}
+
+/* ==========================================================
+   ✅ RESPONSIVE DESIGN (MEDIA QUERIES)
+   ========================================================== */
+
+/* Tablets (portrait & small landscape) */
+@media (max-width: 992px) {
+  .app {
+    padding: 16px;
+  }
+
+  header h1 {
+    font-size: 18px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+
+  .card {
+    padding: 16px;
+  }
+}
+
+/* Mobile phones (portrait) */
+@media (max-width: 600px) {
+  .app {
+    padding: 12px;
+  }
+
+  .two {
+    grid-template-columns: 1fr;
+  }
+
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  header {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .stall {
+    padding: 10px;
+  }
+
+  .stall h3 {
+    font-size: 15px;
+  }
+
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .nav {
+    bottom: 10px;
+  }
+
+  .nav .pill {
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+}
+
+/* Large desktops */
+@media (min-width: 1200px) {
+  .app {
+    max-width: 1080px;
+  }
+}

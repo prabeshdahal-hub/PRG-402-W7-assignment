@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>StreetFood — Discover & Add Stalls</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="loading-screen" id="loadingScreen">
+    <div class="logo">StreetFood</div>
+    <div class="spinner" aria-hidden="true"></div>
+    <div class="small" style="margin-top:10px">Preparing a tasty experience…</div>
+  </div>
+
+  <div class="app">
+    <header>
+      <h1>StreetFood</h1>
+      <div>
+        <button class="btn ghost" id="homeBtn">Home</button>
+        <button class="btn" id="addBtn">Add Stall</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="authPage" class="page active">
+        <div class="card">
+          <h2 style="margin:0 0 10px 0;color:var(--blue)">Sign in or Sign up</h2>
+          <div class="field">
+            <label>Phone number</label>
+            <input type="tel" id="phoneInput" placeholder="+1 555 555 5555" />
+            <div class="small">We'll send a one-time code (OTP).</div>
+          </div>
+          <div id="recaptcha-container"></div>
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <button class="btn" id="sendOtpBtn">Send OTP</button>
+            <button class="btn ghost" id="toDashboardGuest">Continue as Guest</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="otpPage" class="page">
+        <div class="card">
+          <h2 style="margin:0 0 10px 0;color:var(--blue)">Enter verification code</h2>
+          <div class="field">
+            <label>OTP code</label>
+            <input type="text" id="otpInput" placeholder="123456" />
+          </div>
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <button class="btn" id="verifyOtpBtn">Verify & Continue</button>
+            <button class="btn ghost" id="backToAuth">Back</button>
+          </div>
+          <div class="small" id="otpNote" style="margin-top:8px"></div>
+        </div>
+      </section>
+
+      <section id="dashboardPage" class="page">
+        <div class="card" style="display:flex;align-items:center;justify-content:space-between">
+          <div>
+            <div style="font-weight:700;color:#062044">Discover nearby stalls</div>
+            <div class="small">Simple, minimal, and friendly.</div>
+          </div>
+          <div style="text-align:right">
+            <div class="small" id="userPhone"></div>
+            <button class="btn ghost" id="signOutBtn">Sign out</button>
+          </div>
+        </div>
+
+        <div class="controls">
+          <select id="filterCuisine">
+            <option value="">All cuisines</option>
+            <option value="momo">Momo</option>
+            <option value="noodles">Noodles</option>
+            <option value="bbq">BBQ</option>
+            <option value="dessert">Dessert</option>
+            <option value="drinks">Drinks</option>
+          </select>
+          <input id="searchInput" placeholder="Search by name or dish" />
+          <select id="radiusSelect">
+            <option value="5">Within 5 km</option>
+            <option value="10">Within 10 km</option>
+            <option value="50">Within 50 km</option>
+          </select>
+          <div style="flex:1"></div>
+          <button class="btn" id="refreshBtn">Refresh</button>
+        </div>
+
+        <div id="stallsGrid" class="grid" aria-live="polite"></div>
+      </section>
+
+      <section id="addPage" class="page">
+        <div class="card">
+          <h2 style="margin:0 0 12px 0;color:var(--blue)">Add a stall</h2>
+          <div class="two">
+            <div class="field">
+              <label>Stall name</label>
+              <input id="stallName" type="text" placeholder="e.g. Kabab Corner" />
+            </div>
+            <div class="field">
+              <label>Cuisine type</label>
+              <select id="stallCuisine">
+                <option value="momo">Momo</option>
+                <option value="noodles">Noodles</option>
+                <option value="bbq">BBQ</option>
+                <option value="dessert">Dessert</option>
+                <option value="drinks">Drinks</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Short description</label>
+            <textarea id="stallDesc" rows="2" placeholder="Short tagline, special dish"></textarea>
+          </div>
+          <div class="field two">
+            <div>
+              <label>Phone number</label>
+              <input id="stallPhone" type="tel" placeholder="+1 555 555 5555" />
+            </div>
+            <div>
+              <label>Location (address)</label>
+              <input id="stallLocation" type="text" placeholder="Street / area" />
+            </div>
+          </div>
+          <div class="field">
+            <label>Menu (one item per line — format: Item — price)</label>
+            <textarea id="stallMenu" rows="4" placeholder="Momo — 150\nFried Rice — 200"></textarea>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn" id="publishStallBtn">Publish listing</button>
+            <button class="btn ghost" id="cancelAddBtn">Cancel</button>
+          </div>
+          <div class="small" id="addNote" style="margin-top:8px"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <div id="detailModal" class="modal" style="display:none">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:start">
+          <div>
+            <h2 id="detailName" style="margin:0;color:var(--blue)"></h2>
+            <div class="small" id="detailCuisine"></div>
+          </div>
+          <div style="text-align:right">
+            <div class="small" id="detailLocation"></div>
+            <div style="margin-top:6px">
+              <a id="callLink" class="btn" href="#">Call</a>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:12px">
+          <div id="detailDesc" class="small"></div>
+          <div style="margin-top:10px">
+            <strong>Menu</strong>
+            <div id="detailMenu" style="margin-top:6px"></div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;margin-top:12px">
+          <button class="btn ghost" id="editBtn">Edit</button>
+          <button class="btn ghost" id="deleteBtn">Delete</button>
+          <button class="btn ghost" id="closeDetail">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav">
+      <div class="pill"><button class="btn ghost" id="navHome">Home</button></div>
+      <div class="pill"><button class="btn ghost" id="navAdd">Add</button></div>
+    </div>
+
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
